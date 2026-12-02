@@ -56,7 +56,7 @@ describe('createStorageFrom', () => {
     const pathname = 'images/시스템 아키텍처.png';
 
     expect(storage.publicUrl(pathname)).toBe(
-      `${DEFAULT_R2_PUBLIC_BASE_URL}/${encodeURIComponent('시스템')}%20${encodeURIComponent('아키텍처')}.png`
+      `${DEFAULT_R2_PUBLIC_BASE_URL}/images/${encodeURIComponent('시스템')}%20${encodeURIComponent('아키텍처')}.png`
     );
   });
 
