@@ -30,8 +30,8 @@ function publicUrlFor(baseUrl: string, pathname: string): string {
 async function resolveContentBucket(): Promise<R2BucketLike | undefined> {
   try {
     const context = await getCloudflareContext({ async: true });
-    const bucket = (context.env as ContentBucketBindings).CONTENT_BUCKET;
-    return bucket ?? undefined;
+    const bindings = context.env as typeof context.env & ContentBucketBindings;
+    return bindings.CONTENT_BUCKET ?? undefined;
   } catch (error) {
     // Vercel/Node 빌드나 Workers 밖 실행에는 바인딩이 없다. Blob으로 폴백한다.
     console.warn('[storage] Cloudflare CONTENT_BUCKET 바인딩을 읽지 못했습니다:', error);
