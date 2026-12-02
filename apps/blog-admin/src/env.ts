@@ -25,6 +25,9 @@ export const env = createEnv({
     BLOB_READ_WRITE_TOKEN: z.string().min(1),
     BLOB_STORE_ID: z.string().optional(),
 
+    // R2 콘텐츠 버킷 공개 도메인 (CONTENT_BUCKET 바인딩이 있을 때 사용)
+    STORAGE_PUBLIC_BASE_URL: z.string().url().optional().default('https://cdn.dev-bbak.site'),
+
     // API Keys
     BACKOFFICE_API_KEY: z.string().min(1),
     BLOG_MCP_API_KEYS: z.string().optional(),
@@ -69,6 +72,7 @@ export const env = createEnv({
     AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
     BLOB_READ_WRITE_TOKEN: process.env.BLOB_READ_WRITE_TOKEN,
     BLOB_STORE_ID: process.env.BLOB_STORE_ID,
+    STORAGE_PUBLIC_BASE_URL: process.env.STORAGE_PUBLIC_BASE_URL,
     BACKOFFICE_API_KEY: process.env.BACKOFFICE_API_KEY,
     BLOG_MCP_API_KEYS: process.env.BLOG_MCP_API_KEYS,
     RESEND_API_KEY: process.env.RESEND_API_KEY,
